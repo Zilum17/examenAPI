@@ -1,0 +1,132 @@
+openapi: 3.1.1
+info:
+  title: API Examen
+  version: 1.0.0
+  description: API Examen de unidad 4 y 5
+servers:
+  - url: http://localhost:3100
+paths:
+  /libros:
+    post:
+      summary: Agregar un libro
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - titulo
+                - clave
+                - autor
+              properties:
+                titulo:
+                  type: string
+                  minLength: 5
+                clave:
+                  type: string
+                  minLength: 8
+                  maxLength: 8
+                autor:
+                  type: string
+                  minLength: 3
+      responses:
+        '201':
+          description: Agregando un libro nuevo
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  titulo:
+                    type: string
+                  clave:
+                    type: string
+                  autor:
+                    type: string
+  /libros/{id}:
+    get:
+      summary: Obtener un libro por su ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Libro encontrado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  titulo:
+                    type: string
+                  autor:
+                    type: string
+        '404':
+          description: Libro no encontrado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+    post:
+      summary: Actualizar un libro por ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - titulo
+                - clave
+                - autor
+              properties:
+                titulo:
+                  type: string
+                  minLength: 5
+                clave:
+                  type: string
+                  minLength: 8
+                  maxLength: 8
+                autor:
+                  type: string
+                  minLength: 3
+      responses:
+        '200':
+          description: Libro actualizado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  titulo:
+                    type: string
+                  clave:
+                    type: string
+                  autor:
+                    type: string
+        '404':
+          description: Libro no encontrado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
